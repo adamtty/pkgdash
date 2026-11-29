@@ -515,7 +515,7 @@ function render(force = true) {
   const [r0, r1] = route();
   const key = r0 + "/" + (r1 || "");
   const views = { dashboard: viewDash, events: viewEvents, vulns: viewVulns, jobs: viewJobs, packages: viewPackages, outdated: viewOutdated, m: viewMgr, config: viewConfig, search: viewSearch, setup: viewSetup };
-  const fn = views[r0] || viewDash;
+  const fn = Object.hasOwn(views, r0) ? views[r0] : viewDash;
   // keep inputs (filters, settings) intact while polling: full re-render only on navigation
   if (force || key !== lastView) { $("#view").innerHTML = fn.shell ? fn.shell(r1) : ""; lastView = key; fn.bind && fn.bind(r1); }
   fn(r1);
